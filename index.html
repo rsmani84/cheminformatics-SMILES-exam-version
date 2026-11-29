@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheminformatics Virtual Laboratory</title>
+<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+<style>
+:root{--navy:#17365d;--blue:#245b91;--pale:#eaf1f8;--bg:#f5f7fb;--ink:#1e293b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#17365d,#2875a8);color:white;padding:26px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(23px,4vw,36px)}header p{margin:5px}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 125px)}
+nav{background:#fff;padding:18px;border-right:1px solid #dbe3ed}
+nav button{display:block;width:100%;text-align:left;border:0;background:white;padding:12px;border-radius:8px;margin:4px 0;color:#25364a;cursor:pointer;font-size:15px}
+nav button.active,nav button:hover{background:var(--pale);color:var(--navy);font-weight:bold}
+main{padding:26px;max-width:1300px;width:100%;margin:auto}.page{display:none}.page.active{display:block}
+h2{color:var(--navy);margin-top:0}h3{color:#244d76}
+.card{background:#fff;border:1px solid #e1e7ef;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #142c4410}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.metric{background:#f1f6fb;border-radius:9px;padding:13px}.metric b{display:block;color:#183d63;font-size:20px;margin-top:5px}
+label{display:block;font-weight:bold;margin:12px 0 6px}input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
+textarea{min-height:150px;resize:vertical}button.action{background:var(--blue);color:white;border:0;border-radius:7px;padding:11px 16px;cursor:pointer;margin:8px 6px 4px 0;font-weight:bold}
+button.action.secondary{background:#526579}button:disabled{opacity:.55;cursor:wait}
+table{border-collapse:collapse;width:100%;background:white}th,td{padding:10px;border:1px solid #dce3eb;text-align:left;font-size:14px}th{background:#eaf1f8;color:#17365d}
+#structure2d{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px}#viewer3d{width:100%;height:520px;position:relative;background:white;border:1px solid #dbe3ed;border-radius:8px}
+.note{color:#526579;font-size:14px}.error{color:#b42318;background:#fff0ef;padding:10px;border-radius:7px}.success{color:#176b3a;background:#edfff3;padding:10px;border-radius:7px}
+footer{text-align:center;padding:22px;color:#64748b;font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;border-right:0;border-bottom:1px solid #dbe3ed;gap:5px}nav button{white-space:nowrap;width:auto}.row{grid-template-columns:1fr}main{padding:15px}}
+</style></head>
+<body>
+<header><h1>🧪 Cheminformatics Virtual Laboratory</h1>
+<p><b>SRM Institute of Science and Technology, Tiruchirappalli</b></p>
+<p>Faculty of Engineering and Technology | School of Sciences | Division of Chemistry</p></header>
+<div class="layout">
+<nav id="nav">
+<button class="active" data-page="home">📋 Student Instructions</button>
+<button data-page="visual">🧬 Molecular Visualization</button><button data-page="properties">📊 Molecular Properties</button>
+<button data-page="compare">📈 Structure–Property Analysis</button><button data-page="assessment">📝 Assessment</button>
+<button data-page="final">📄 Final Project Report</button>
+<div class="card"><b>👩‍🎓 Student Information</b>
+<label for="studentName">Student Name</label><input id="studentName" placeholder="Enter student name">
+<label for="regNo">Registration Number</label><input id="regNo" placeholder="Enter registration number">
+<p class="note">Examination practice: SMILES validation, molecular visualization and property calculations.</p></div></nav>
+<main>
+<section id="home" class="page active">
+<div class="card">
+<h2>Student Instructions – Cheminformatics Practical Examination</h2>
+<p><b>Task:</b> Enter a valid SMILES notation for any chemical molecule and use the virtual laboratory to examine its structure and molecular properties.</p>
+<h3>1. Choose a molecule</h3>
+<p>You may select a molecule from any of the following categories:</p>
+<ul>
+<li>Drug molecules and pharmaceutical compounds</li>
+<li>Biomolecules such as amino acids, peptides, carbohydrates and nucleotides</li>
+<li>Flavonoids and other plant-derived compounds</li>
+<li>Natural products, alkaloids, terpenoids and phenolic compounds</li>
+<li>Any other organic or bio-organic molecule with a valid SMILES representation</li>
+</ul>
+<h3>2. Enter the SMILES notation</h3>
+<ol>
+<li>Obtain the SMILES string for your selected molecule from a reliable chemical database or molecular drawing software.</li>
+<li>Copy only the SMILES string and paste it into the <b>Enter SMILES</b> field. Do not enter the molecule name in that field.</li>
+<li>Click <b>Validate and Generate 2D</b> or <b>Calculate Properties</b>, depending on the activity.</li>
+<li>If the SMILES is valid, inspect the generated 2D structure and molecular information. If it is invalid, check the string and try again.</li>
+</ol>
+<h3>3. Complete the practical activities</h3>
+<ul>
+<li><b>Molecular Visualization:</b> Generate the 2D structure and 3D molecular model. Explore the available visualization styles.</li>
+<li><b>Molecular Properties:</b> Calculate and record molecular weight, LogP, TPSA, hydrogen-bond donors and acceptors, rotatable bonds, and other displayed descriptors.</li>
+<li><b>Structure–Property Analysis:</b> Enter multiple molecules, one per line, in the format <b>Molecule Name,SMILES</b>, and compare their properties.</li>
+<li><b>Assessment:</b> Answer all questions and submit your responses to view your score.</li>
+<li><b>Final Report:</b> Validate your selected molecule and generate the molecular analysis PDF, if instructed by the examiner.</li>
+</ul>
+<h3>Important examination instructions</h3>
+<ul>
+<li>Use a different molecule of your choice; you are not restricted to the examples shown in the application.</li>
+<li>Ensure that the SMILES string corresponds to the intended molecule, including stereochemistry where relevant.</li>
+<li>Do not include spaces, quotation marks, molecule names or database descriptions in the SMILES input field.</li>
+<li>Record the molecular formula, molecular weight and other required descriptors accurately.</li>
+<li>Use the same molecule throughout the activities unless the question asks you to compare different molecules.</li>
+<li>Enter your name and registration number before generating a personalized report.</li>
+</ul>
+<p class="note"><b>Note:</b> The application accepts molecules only when RDKit can interpret the submitted SMILES. Very large biomolecules or complex structures may require a suitable SMILES representation and may take longer to process.</p>
+</div>
+<div class="card"><h3>Example SMILES (for practice only)</h3><p class="note">These are sample entries. You may enter any other valid SMILES string.</p><div id="exampleTable"></div></div>
+<div class="card"><h3>Developed by</h3><b>Dr. R. Subramanian</b><p>Assistant Professor<br>Division of Chemistry, School of Sciences<br>Faculty of Engineering and Technology<br>SRM Institute of Science and Technology, Tiruchirappalli</p><p>For queries: rsmani84@gmail.com</p></div>
+</section>
+<section id="visual" class="page"><div class="card"><h2>Molecular Visualization Laboratory</h2><div class="row"><div><label>Enter SMILES</label><input id="visualSmiles" value="CCO"></div><div><label>Choose Example Molecule</label><select id="visualExample"></select></div></div>
+<button class="action" onclick="loadExample('visual')">Load Example</button><button class="action" onclick="analyze('visual')">Validate and Generate 2D</button><div id="visualMsg"></div></div>
+<div id="visualResult" class="card" style="display:none"><div class="row"><div><h3>2D Molecular Structure</h3><img id="visualImage" alt="2D molecular structure"></div><div><h3>Molecular Information</h3><div id="visualInfo"></div></div></div>
+<h3>Interactive 3D Molecular Structure</h3><div class="row"><div><label>Visualization Style</label><select id="visualStyle"><option>Ball and Stick</option><option>Stick</option><option>Space Filling</option><option>Wireframe</option><option>Cartoon</option></select></div><div><label><input type="checkbox" id="visualSurface" style="width:auto"> Show van der Waals Surface</label></div></div>
+<button class="action" onclick="make3d('visual')">🚀 Generate 3D Structure</button><div id="visual3d" class="viewer"></div></div></section>
+<section id="properties" class="page"><div class="card"><h2>Complete Molecular Properties Report</h2><div class="row"><div><label>Enter SMILES</label><input id="propSmiles" value="CCO"></div><div><label>Choose Example Molecule</label><select id="propExample"></select></div></div>
+<button class="action" onclick="loadExample('prop')">Load Example</button><button class="action" onclick="analyze('prop')">Calculate Properties</button><div id="propMsg"></div></div>
+<div id="propResult" class="card" style="display:none"><div class="row"><div><h3>2D Molecular Structure</h3><img id="propImage" alt="2D molecular structure"></div><div><h3>Basic Information</h3><div id="propBasic"></div></div></div>
+<h3>Important Molecular Properties</h3><div class="metrics" id="propMetrics"></div><h3>Complete Molecular Property Table</h3><div id="propTable"></div>
+<button class="action" onclick="downloadCSV()">⬇️ Download Properties CSV</button><button class="action" onclick="downloadPDF(false)">📄 Download Molecular PDF Report</button>
+<h3>3D Molecular Visualization</h3><div class="row"><div><label>3D Model</label><select id="propStyle"><option>Ball and Stick</option><option>Stick</option><option>Space Filling</option><option>Wireframe</option><option>Cartoon</option></select></div><div><label><input type="checkbox" id="propSurface" style="width:auto"> Show van der Waals Surface</label></div></div>
+<button class="action" onclick="make3d('prop')">🚀 Generate 3D Molecular Model</button><div id="prop3d" class="viewer"></div></div></section>
+<section id="compare" class="page"><div class="card"><h2>Structure–Property Analysis</h2><p>Enter one molecule per line in the format <b>Molecule Name, SMILES</b>.</p>
+<textarea id="compareInput">Ethanol,CCO
+Benzene,c1ccccc1
+Phenol,Oc1ccccc1
+Acetic Acid,CC(=O)O
+Aspirin,CC(=O)Oc1ccccc1C(=O)O</textarea><button class="action" onclick="compareMolecules()">Compare Molecules</button><div id="compareResult"></div></div></section>
+<section id="assessment" class="page"><div class="card"><h2>Cheminformatics Assessment</h2><div id="questions"></div><button class="action" onclick="submitAssessment()">Submit Assessment</button><div id="score"></div></div></section>
+<section id="final" class="page"><div class="card"><h2>Final Student Molecular Analysis Report</h2><p>Enter the SMILES notation for the molecule to include in the final report.</p>
+<label>SMILES for Final Report</label><input id="finalSmiles" value="CCO"><button class="action" onclick="analyze('final')">Validate Molecule</button><div id="finalMsg"></div><div id="finalInfo"></div><button class="action" onclick="downloadPDF(true)">⬇️ Generate Personalized Final Project PDF</button></div></section>
+</main></div><footer>🧪 Cheminformatics Virtual Laboratory | Python, Flask and RDKit</footer>
+<script>
+const API = "/api";
+let examples={}, current={};
+const questions=[
+["What is the full form of SMILES?",["Simplified Molecular Input Line Entry System","Standard Molecular Information Language Encoding System","Simple Molecular Identification and Labeling System"],0],
+["What does a SMILES string represent?",["A molecular structure using text","A spectroscopy technique","A laboratory instrument"],0],
+["Which SMILES represents ethanol?",["CCO","c1ccccc1","CC(=O)O"],0],
+["Which SMILES represents benzene?",["c1ccccc1","CCO","O=C=O"],0],
+["In SMILES, parentheses are mainly used to indicate:",["Branches","Molecular weight","Atom colour"],0],
+["Which property is commonly associated with molecular lipophilicity?",["LogP","TPSA","HBD"],0],
+["What does TPSA describe?",["Topological Polar Surface Area","Total Pi Surface Area","Thermal Property Surface Analysis"],0],
+["What does HBA mean?",["Hydrogen Bond Acceptor","Heavy Bond Atom","Hydrogen Bond Analysis"],0],
+["What does HBD mean?",["Hydrogen Bond Donor","Heavy Bond Descriptor","Hydrogen Bond Distance"],0],
+["A double bond contains how many pi (π) bonds?",["1","2","0"],0],
+["A triple bond contains how many pi (π) bonds?",["2","1","3"],0],
+["Which model is useful for visualizing approximate molecular volume?",["Space Filling","Wireframe only","Text SMILES"],0]
+];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));}
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+async function init(){try{const r=await fetch(API+'/examples');examples=await r.json();for(const id of ['visualExample','propExample']){const s=document.getElementById(id);s.innerHTML=Object.keys(examples).map(n=>`<option>${esc(n)}</option>`).join('');}document.getElementById('exampleTable').innerHTML='<table><tr><th>Molecule</th><th>SMILES</th></tr>'+Object.entries(examples).map(([n,v])=>`<tr><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('')+'</table>';}catch(e){console.error(e)}renderQuestions();}
+function loadExample(which){const id=which==='visual'?'visualExample':'propExample';const input=which==='visual'?'visualSmiles':'propSmiles';document.getElementById(input).value=examples[document.getElementById(id).value]||'';}
+function getSmiles(which){return which==='visual'?document.getElementById('visualSmiles').value:which==='prop'?document.getElementById('propSmiles').value:document.getElementById('finalSmiles').value;}
+async function post(path,data){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json().catch(()=>({error:'Unexpected server response'}));if(!r.ok)throw Error(d.error||'Request failed');return d;}
+function infoHTML(d){return `<p><b>Input SMILES:</b> ${esc(d.input_smiles)}</p><p><b>Canonical SMILES:</b> ${esc(d.canonical_smiles)}</p><p><b>Formula:</b> ${esc(d.properties['Molecular Formula'])}</p><p><b>Atoms:</b> ${d.properties['Number of Atoms']}</p><p><b>Heavy atoms:</b> ${d.properties['Heavy Atoms']}</p><p><b>Heavy-atom bonds:</b> ${d.properties['Heavy Atom Bonds']}</p><p><b>Sigma bonds:</b> ${d.properties['Sigma (σ) Bonds']}</p><p><b>Pi bonds:</b> ${d.properties['Pi (π) Bonds']}</p><p><b>Total bonds (σ + π):</b> ${d.properties['Total Bonds (σ + π)']}</p>`;}
+async function analyze(which){const msg=document.getElementById(which+'Msg');msg.innerHTML='Calculating…';try{const d=await post('/analyze',{smiles:getSmiles(which)});current[which]=d;if(which==='visual'){document.getElementById('visualResult').style.display='block';document.getElementById('visualImage').src=d.structure_2d;document.getElementById('visualInfo').innerHTML=infoHTML(d);}else if(which==='prop'){document.getElementById('propResult').style.display='block';document.getElementById('propImage').src=d.structure_2d;document.getElementById('propBasic').innerHTML=infoHTML(d);renderProperties(d.properties);}else{document.getElementById('finalInfo').innerHTML='<div class="success">Valid molecule: '+esc(d.properties['Molecular Formula'])+' | Molecular weight: '+d.properties['Molecular Weight']+' g/mol</div>';current.final=d;}msg.innerHTML='<div class="success">Valid molecular structure detected.</div>';}catch(e){msg.innerHTML='<div class="error">'+esc(e.message)+'</div>';}}
+function renderProperties(p){const keys=['Molecular Weight','LogP','TPSA','Ring Count','Hydrogen Bond Donors','Hydrogen Bond Acceptors','Rotatable Bonds','Fraction Csp3'];document.getElementById('propMetrics').innerHTML=keys.map(k=>`<div class="metric">${esc(k)}<b>${esc(p[k])}${k==='Molecular Weight'?' g/mol':k==='TPSA'?' Å²':''}</b></div>`).join('');document.getElementById('propTable').innerHTML='<table><tr><th>Property</th><th>Value</th></tr>'+Object.entries(p).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')+'</table>';}
+async function make3d(which){const d=current[which];if(!d){alert('Validate the SMILES first.');return;}const container=document.getElementById(which+'3d');container.className='viewer';container.innerHTML='<div id="'+which+'Viewer" style="height:520px;width:100%"></div>';try{const result=await post('/3d',{smiles:d.input_smiles});const el=document.getElementById(which+'Viewer');const viewer=$3Dmol.createViewer(el,{backgroundColor:'white'});viewer.addModel(result.mol_block,'mol');const style=document.getElementById(which==='visual'?'visualStyle':'propStyle').value;const styles={'Ball and Stick':{stick:{radius:.15},sphere:{scale:.3}},'Stick':{stick:{radius:.2}},'Space Filling':{sphere:{scale:1}},'Wireframe':{line:{linewidth:2}},'Cartoon':{stick:{},sphere:{scale:.2}}};viewer.setStyle({},styles[style]||styles['Ball and Stick']);if(document.getElementById(which==='visual'?'visualSurface':'propSurface').checked)viewer.addSurface($3Dmol.SurfaceType.VDW,{opacity:.65});viewer.zoomTo();viewer.render();}catch(e){container.innerHTML='<div class="error">'+esc(e.message)+'</div>';}}
+function downloadCSV(){if(!current.prop){alert('Calculate properties first.');return;}const rows=[['Property','Value'],['Input SMILES',current.prop.input_smiles],['Canonical SMILES',current.prop.canonical_smiles],...Object.entries(current.prop.properties)];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadBlob(new Blob([csv],{type:'text/csv'}),'Molecular_Properties_Report.csv');}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+async function downloadPDF(personalized){const which=personalized?'final':'prop';const d=current[which];if(!d){alert('Validate/calculate the molecule first.');return;}try{const r=await fetch(API+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({smiles:d.input_smiles,student_name:document.getElementById('studentName').value||'',registration_number:document.getElementById('regNo').value||'',personalized})});if(!r.ok){const e=await r.json();throw Error(e.error||'PDF generation failed');}const blob=await r.blob();downloadBlob(blob,personalized?'Cheminformatics_Final_Molecular_Report.pdf':'Molecular_Properties_Report.pdf');}catch(e){alert(e.message);}}
+async function compareMolecules(){const out=document.getElementById('compareResult');out.textContent='Comparing…';try{const d=await post('/compare',{molecules:document.getElementById('compareInput').value});if(!d.rows.length){out.innerHTML='<div class="error">No valid molecules were found.</div>';return;}const cols=Object.keys(d.rows[0]);out.innerHTML='<table><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+d.rows.map(row=>'<tr>'+cols.map(c=>'<td>'+esc(row[c])+'</td>').join('')+'</tr>').join('')+'</table><button class="action" id="compareCsv">Download Comparison CSV</button>'+(d.errors.length?'<p class="error">'+d.errors.map(esc).join('<br>')+'</p>':'');document.getElementById('compareCsv').onclick=()=>{const csv=[cols,...d.rows.map(r=>cols.map(c=>r[c]))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadBlob(new Blob([csv],{type:'text/csv'}),'structure_property_comparison.csv');};}catch(e){out.innerHTML='<div class="error">'+esc(e.message)+'</div>';}}
+function renderQuestions(){document.getElementById('questions').innerHTML=questions.map((q,i)=>`<div class="card"><b>${i+1}. ${esc(q[0])}</b>${q[1].map((o,j)=>`<label style="font-weight:normal"><input style="width:auto" type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join('')}</div>`).join('');}
+function submitAssessment(){let score=0,missing=[];questions.forEach((q,i)=>{const a=document.querySelector(`input[name="q${i}"]:checked`);if(!a)missing.push(i+1);else if(Number(a.value)===q[2])score++;});const out=document.getElementById('score');if(missing.length){out.innerHTML='<div class="error">Please answer all questions. Missing: '+missing.join(', ')+'</div>';return;}const pct=score/questions.length*100;out.innerHTML=`<div class="success"><h3>Your Score: ${score}/${questions.length}</h3><b>Percentage: ${pct.toFixed(1)}%</b><p>${pct>=80?'🎉 Excellent performance!':pct>=50?'👍 Good! Continue practicing.':'📚 Practise SMILES notation and molecular property questions, then try again.'}</p></div>`;}
+init();
+</script></body></html>
